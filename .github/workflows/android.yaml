@@ -32,7 +32,12 @@ jobs:
           gradle-version: '8.5'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          # The action's default packages list includes 'tools', which the
+          # SDK repository no longer serves. cmdline-tools is already
+          # installed by the action; Install Android platform adds the rest.
+          packages: platform-tools
 
       - name: Install Android platform
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
@@ -79,7 +84,12 @@ jobs:
           gradle-version: '8.5'
 
       - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          # The action's default packages list includes 'tools', which the
+          # SDK repository no longer serves. cmdline-tools is already
+          # installed by the action; Install Android platform adds the rest.
+          packages: platform-tools
 
       - name: Install Android platform
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
